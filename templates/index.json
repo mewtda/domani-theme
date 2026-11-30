@@ -12,38 +12,6 @@
     "slideshow_brdEjP": {
       "type": "slideshow",
       "blocks": {
-        "image_NWbHhc": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/BANNERS_SITE_18.png",
-            "image_mobile": "shopify://shop_images/Copia_de_DSC04679.jpg",
-            "heading": "Green Week: Até <strong>35% OFF</strong>",
-            "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "button_label": "shop now",
-            "button_link": "shopify://collections/green-week",
-            "link_whole_banner": true,
-            "button_external": false,
-            "button_icon": false,
-            "button_secondary_style": false
-          }
-        },
-        "image_qEMVLm": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/BANNERS_SITE_19.png",
-            "image_mobile": "shopify://shop_images/BANNERS_SITE_19.png",
-            "heading": "Até 70% OFF: Sale com ainda mais desconto!",
-            "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "button_label": "shop now",
-            "button_link": "https://domaniactive.com/collections/sale",
-            "link_whole_banner": true,
-            "button_external": false,
-            "button_icon": false,
-            "button_secondary_style": false
-          }
-        },
         "image_qKXAyi": {
           "type": "image",
           "settings": {
@@ -54,6 +22,38 @@
             "heading_tag": "h2",
             "button_label": "shop now",
             "button_link": "shopify://collections/club",
+            "link_whole_banner": true,
+            "button_external": false,
+            "button_icon": false,
+            "button_secondary_style": false
+          }
+        },
+        "image_qEMVLm": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BANNERS_SITE_21.png",
+            "image_mobile": "shopify://shop_images/Copia_de_Copia_de_9D7FEFAE-6602-494D-B57B-8E99B5448A36.jpg",
+            "heading": "Domani X Gabriela Diniz",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "button_label": "shop now",
+            "button_link": "https://domaniactive.com/collections/by-gabriela-diniz",
+            "link_whole_banner": true,
+            "button_external": false,
+            "button_icon": false,
+            "button_secondary_style": false
+          }
+        },
+        "image_NWbHhc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BANNERS_SITE_20.png",
+            "image_mobile": "shopify://shop_images/BANNERS_SITE_20_13419c3b-ffd5-4965-bc3e-aa1804c22d47.png",
+            "heading": "Linha Essential: Verde Petróleo",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "button_label": "shop now",
+            "button_link": "https://domaniactive.com/collections/verde-petroleo",
             "link_whole_banner": true,
             "button_external": false,
             "button_icon": false,
@@ -79,9 +79,9 @@
         }
       },
       "block_order": [
-        "image_NWbHhc",
-        "image_qEMVLm",
         "image_qKXAyi",
+        "image_qEMVLm",
+        "image_NWbHhc",
         "image_NdgnVW"
       ],
       "settings": {
@@ -111,7 +111,7 @@
       "type": "featured-collection",
       "name": "Coleção: Últimos Lançamentos",
       "settings": {
-        "collection": "green-week",
+        "collection": "novidades",
         "products": [],
         "product_limit": 12,
         "columns": 4,
@@ -119,7 +119,7 @@
         "show_view_all": true,
         "columns_mobile": "1",
         "swipe_on_mobile": true,
-        "heading": "Green Week 2026",
+        "heading": "Últimos Lançamentos",
         "heading_size": "title-md",
         "heading_alignment": "text-left md:items-end md:flex-row",
         "heading_tag": "h2",
@@ -139,41 +139,6 @@
         "padding_bottom": 0,
         "divider": false,
         "full_width": true,
-        "rounded": false
-      }
-    },
-    "featured_collection_jypNzt": {
-      "type": "featured-collection",
-      "name": "t:sections.featured-collection.presets.name",
-      "settings": {
-        "collection": "sale",
-        "products": [],
-        "product_limit": 6,
-        "columns": 4,
-        "carousel_on_desktop": true,
-        "show_view_all": true,
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "heading": "SALE: Com ainda mais desconto",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_tag": "h2",
-        "subheading": "",
-        "description": "",
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "divider": false,
-        "full_width": false,
         "rounded": false
       }
     },
@@ -335,6 +300,41 @@
         "gradient_highlight": "",
         "color_button_text": "",
         "color_button_background": "#764036",
+        "color_button_gradient": "",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "featured_collection_WpjzYX": {
+      "type": "featured-collection",
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "collection": "back-in-stock",
+        "products": [],
+        "product_limit": 6,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Back In Stock",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
         "color_button_gradient": "",
         "padding_top": 72,
         "padding_bottom": 72,
@@ -809,10 +809,10 @@
   "order": [
     "slideshow_brdEjP",
     "featured_collection_kd8Ud4",
-    "featured_collection_jypNzt",
     "collection_list_UMLbY9",
     "rich-text",
     "featured_collection_ggxTeX",
+    "featured_collection_WpjzYX",
     "collection_list_c8W7hx",
     "17224865936dd9bee3",
     "rich_text_XCtV9X",
