@@ -346,6 +346,19 @@
     "collection_list_c8W7hx": {
       "type": "collection-list",
       "blocks": {
+        "collection_m4LQgX": {
+          "type": "collection",
+          "settings": {
+            "collection": "amarelo-manteiga",
+            "image": "shopify://shop_images/IMG_0558.jpg",
+            "title": "Amarelo Manteiga",
+            "description": "",
+            "overlay_content": false,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 30
+          }
+        },
         "collection_T4GNnD": {
           "type": "collection",
           "settings": {
@@ -490,6 +503,7 @@
         }
       },
       "block_order": [
+        "collection_m4LQgX",
         "collection_T4GNnD",
         "collection_cT8p8T",
         "collection_64C49X",
