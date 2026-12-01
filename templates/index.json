@@ -346,6 +346,19 @@
     "collection_list_c8W7hx": {
       "type": "collection-list",
       "blocks": {
+        "collection_7kUeHM": {
+          "type": "collection",
+          "settings": {
+            "collection": "brownie",
+            "image": "shopify://shop_images/IMG_0515.jpg",
+            "title": "Brownie",
+            "description": "",
+            "overlay_content": false,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 30
+          }
+        },
         "collection_m4LQgX": {
           "type": "collection",
           "settings": {
@@ -503,6 +516,7 @@
         }
       },
       "block_order": [
+        "collection_7kUeHM",
         "collection_m4LQgX",
         "collection_T4GNnD",
         "collection_cT8p8T",
