@@ -12,6 +12,22 @@
     "slideshow_brdEjP": {
       "type": "slideshow",
       "blocks": {
+        "image_qEMVLm": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/BANNERS_SITE_23.png",
+            "image_mobile": "shopify://shop_images/BANNERS_SITE_23.png",
+            "heading": "Linha Tech: AIR",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "button_label": "shop now",
+            "button_link": "https://domaniactive.com/collections/linha-tech",
+            "link_whole_banner": true,
+            "button_external": false,
+            "button_icon": false,
+            "button_secondary_style": false
+          }
+        },
         "image_qKXAyi": {
           "type": "image",
           "settings": {
@@ -28,32 +44,16 @@
             "button_secondary_style": false
           }
         },
-        "image_qEMVLm": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/BANNERS_SITE_21.png",
-            "image_mobile": "shopify://shop_images/Copia_de_Copia_de_9D7FEFAE-6602-494D-B57B-8E99B5448A36.jpg",
-            "heading": "Domani X Gabriela Diniz",
-            "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "button_label": "shop now",
-            "button_link": "https://domaniactive.com/collections/by-gabriela-diniz",
-            "link_whole_banner": true,
-            "button_external": false,
-            "button_icon": false,
-            "button_secondary_style": false
-          }
-        },
         "image_NWbHhc": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/BANNERS_SITE_20.png",
-            "image_mobile": "shopify://shop_images/BANNERS_SITE_20_13419c3b-ffd5-4965-bc3e-aa1804c22d47.png",
-            "heading": "Linha Essential: Verde Petróleo",
+            "image": "shopify://shop_images/BANNERS_SITE_24.png",
+            "image_mobile": "shopify://shop_images/BANNERS_SITE_24.png",
+            "heading": "New Color: Brownie",
             "heading_size": "title-lg tracking-heading",
             "heading_tag": "h2",
             "button_label": "shop now",
-            "button_link": "https://domaniactive.com/collections/verde-petroleo",
+            "button_link": "shopify://collections/brownie-1",
             "link_whole_banner": true,
             "button_external": false,
             "button_icon": false,
@@ -79,8 +79,8 @@
         }
       },
       "block_order": [
-        "image_qKXAyi",
         "image_qEMVLm",
+        "image_qKXAyi",
         "image_NWbHhc",
         "image_NdgnVW"
       ],
