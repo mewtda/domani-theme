@@ -1,7 +1,7 @@
 {%- comment -%}
   Vídeo flutuante (estilo stories) com os vídeos do metafield custom.video.
   - Canto inferior esquerdo, acima do botão "10% OFF" (Shopify Forms).
-  - Miniatura 9:16 tocando sem som; ao clicar expande no próprio lugar, com som,
+  - Miniatura 9:16 tocando sem som; ao clicar expande no próprio lugar (sempre sem som),
     barras de progresso e toque nas laterais para voltar/avançar.
   - "x" fecha o widget até o fim da sessão.
   Ajuste a distância do rodapé em --sv-bottom (mobile) / --sv-bottom-desktop.
@@ -220,19 +220,13 @@
       var v = videos[current];
       load(v);
       v.classList.add('is-active');
-      v.muted = !expanded;
+      v.muted = true; // Vídeos nunca tocam com som
       // Na miniatura fica em loop; expandido passa para o próximo ao terminar
       v.loop = !expanded || videos.length === 1;
       if (restart) v.currentTime = 0;
       setBars();
       var p = v.play();
-      if (p && p.catch) {
-        p.catch(function() {
-          // Navegador bloqueou som: toca sem som
-          v.muted = true;
-          v.play().catch(function() {});
-        });
-      }
+      if (p && p.catch) p.catch(function() {});
     }
 
     function expand() {
