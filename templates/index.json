@@ -15,13 +15,13 @@
         "image_qEMVLm": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/BANNERS_SITE_23.png",
-            "image_mobile": "shopify://shop_images/BANNERS_SITE_23.png",
-            "heading": "Linha Tech: AIR",
+            "image": "shopify://shop_images/BANNERS_SITE_25.png",
+            "image_mobile": "shopify://shop_images/Captura_de_Tela_2026-12-11_as_15.51.10.png",
+            "heading": "The Christmas Edit",
             "heading_size": "title-lg tracking-heading",
             "heading_tag": "h2",
             "button_label": "shop now",
-            "button_link": "shopify://collections/essential-soleil",
+            "button_link": "https://domaniactive.com/collections/todos-os-produtos",
             "link_whole_banner": true,
             "button_external": false,
             "button_icon": false,
