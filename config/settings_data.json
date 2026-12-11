@@ -75,7 +75,7 @@
     "card_shadow_horizontal_offset": 0,
     "card_shadow_vertical_offset": 0,
     "currency_code_enabled": false,
-    "swatch_config": "Azul Marinho:#2f3865\nPreto:#000000\nVerde Oliva:#726e57\nCafé Torrado:#4B3621\nOff White:#FAF9F6\nBranco:#FFFFFF\nVerde Palma:#bec5c2\nRosa Queimado:#d8bbb8\nCinza Chumbo:#43444c\nPreto/Laranja:#00000\nVerde Lima:#e6f2cc\nChocolate:#47290b\nMocha: #a47b67\nVerde Militar: #736e45\nMauve: #806062\nMerlot: #5f1717\nPlatinum:#AFB2B9\nChilli:#ed694a\nDark Chocolate:#4B3621\nEucalipto:#726e57\nBege:#a47b67\nVerde Petroleo:#32575D",
+    "swatch_config": "Azul Marinho:#2f3865\nPreto:#000000\nVerde Oliva:#726e57\nCafé Torrado:#4B3621\nOff White:#FAF9F6\nBranco:#FFFFFF\nVerde Palma:#bec5c2\nRosa Queimado:#d8bbb8\nCinza Chumbo:#43444c\nPreto/Laranja:#00000\nVerde Lima:#e6f2cc\nChocolate:#47290b\nMocha: #a47b67\nVerde Militar: #736e45\nMauve: #806062\nMerlot: #5f1717\nPlatinum:#AFB2B9\nChilli:#ed694a\nDark Chocolate:#4B3621\nEucalipto:#726e57\nBege:#a47b67\nVerde Petroleo:#32575D\nBrownie:#34292A\nAmarelo Manteiga:#D7CAB0",
     "product_image_ratio": "portrait",
     "product_image_fill": true,
     "product_vendor": false,
