@@ -1,5 +1,6 @@
 /**
  * Brindes por faixa de valor (ver snippets/cart-gift-tiers.liquid).
+ * - Faixa atingida sem brinde no carrinho: adiciona sozinho a primeira cor em estoque.
  * - Clique numa cor: troca o brinde do carrinho por essa cor (1 unidade, propriedade "Brinde").
  * - Ao renderizar: remove brindes que não valem mais (faixa mudou, cor indisponível,
  *   mais de um brinde) e força quantidade 1.
@@ -38,10 +39,24 @@ if (!customElements.get('cart-gift-tiers')) {
         }
       });
 
-      if (Object.keys(updates).length === 0) return;
+      // Faixa atingida e nenhum brinde válido no carrinho: adiciona a primeira cor em estoque.
+      const autoAdd = !kept && this.allowedIds.length > 0 ? this.allowedIds[0] : null;
+
+      if (Object.keys(updates).length === 0 && !autoAdd) return;
       // Carrinho lateral e página do carrinho podem renderizar o snippet ao mesmo tempo.
       if (window.__cartGiftBusy) return;
-      this.run(() => this.post(theme.routes.cart_update_url, { updates }));
+      this.run(async () => {
+        if (Object.keys(updates).length) {
+          await this.post(theme.routes.cart_update_url, { updates });
+        }
+        if (autoAdd) await this.addGift(autoAdd);
+      });
+    }
+
+    addGift(variantId) {
+      return this.post(theme.routes.cart_add_url, {
+        items: [{ id: Number(variantId), quantity: 1, properties: { Brinde: this.dataset.tier || 'Sim' } }]
+      });
     }
 
     choose(variantId) {
@@ -58,9 +73,7 @@ if (!customElements.get('cart-gift-tiers')) {
         if (Object.keys(removals).length) {
           await this.post(theme.routes.cart_update_url, { updates: removals });
         }
-        await this.post(theme.routes.cart_add_url, {
-          items: [{ id: Number(variantId), quantity: 1, properties: { Brinde: this.dataset.tier || 'Sim' } }]
-        });
+        await this.addGift(variantId);
       });
     }
 
