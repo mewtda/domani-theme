@@ -1,0 +1,152 @@
+{%- comment -%}
+  Barra de marcos do carrinho: frete grátis + brindes por faixa de valor, com a foto de cada brinde.
+  Substitui a barra de frete grátis. As faixas de brinde vêm de snippets/cart-gift-tiers.liquid
+  (mesmos valores dos descontos automáticos "Brinde: ..." no admin).
+
+  Accepts:
+  - minimum_amount: {Number} Valor mínimo para frete grátis, em reais (opcional)
+
+  Usage:
+  {% render 'cart-gift-milestones', minimum_amount: minimum_amount %}
+{%- endcomment -%}
+
+{%- liquid
+  # Mesmas faixas de snippets/cart-gift-tiers.liquid
+  assign tier_names = 'Xuxinha|Piranha Grande|Garrafa Térmica' | split: '|'
+  assign tier_mins = '80000|150000|300000' | split: '|'
+  assign tier_image_handles = 'xuxinha-de-cabelo-rib-preto|piranha-de-cabelo-grande-brownie|garrafa-termica-all-day-off-white' | split: '|'
+  assign tier_fallback_collections = 'xuxinhas|acessorios-de-cabelo|garrafas-termicas' | split: '|'
+
+  assign eligible_total = 0
+  for item in cart.items
+    unless item.properties['Brinde'] != blank
+      assign eligible_total = eligible_total | plus: item.original_line_price
+    endunless
+  endfor
+
+  # Frete grátis: mesma conta da barra original (total do carrinho sem embalagem de presente).
+  assign shipping_cents = 0
+  if minimum_amount != blank
+    assign shipping_cents = minimum_amount | times: 100
+  endif
+  assign shipping_total = cart.total_price
+  if linklists.gift-wrapping.links != blank and linklists.gift-wrapping.links.first.type == 'product_link'
+    assign gift_wrap_id = linklists.gift-wrapping.links.first.object.variants.first.id
+    for item in cart.items
+      if item.id == gift_wrap_id
+        assign shipping_total = shipping_total | minus: item.final_line_price
+      endif
+    endfor
+  endif
+
+  # Marcos espaçados por igual na barra; o preenchimento é proporcional dentro de cada trecho.
+  assign thresholds = ''
+  if shipping_cents > 0
+    assign thresholds = shipping_cents | append: ','
+  endif
+  assign tier_mins_str = tier_mins | join: ','
+  assign thresholds = thresholds | append: tier_mins_str
+  assign thresholds = thresholds | split: ','
+  assign marker_count = thresholds.size
+  assign step = 100.0 | divided_by: marker_count
+
+  assign progress = 100
+  assign prev_cents = 0
+  for t in thresholds
+    assign t_cents = t | plus: 0
+    if eligible_total < t_cents
+      assign seg_start = forloop.index0 | times: step
+      assign seg_span = t_cents | minus: prev_cents
+      assign seg_done = eligible_total | minus: prev_cents
+      assign progress = seg_done | times: step | divided_by: seg_span | plus: seg_start | round: 1
+      break
+    endif
+    assign prev_cents = t_cents
+  endfor
+
+  # Próximo marco a atingir
+  assign next_label = ''
+  assign next_index = -1
+  if shipping_cents > 0 and shipping_total < shipping_cents
+    assign next_label = 'frete grátis'
+    assign next_remaining = shipping_cents | minus: shipping_total
+  else
+    for min in tier_mins
+      assign min_cents = min | plus: 0
+      if eligible_total < min_cents
+        assign next_index = forloop.index0
+        assign next_label = tier_names[forloop.index0] | append: ' de brinde'
+        assign next_remaining = min_cents | minus: eligible_total
+        break
+      endif
+    endfor
+  endif
+-%}
+
+{%- capture gift_icon -%}
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>
+{%- endcapture -%}
+
+<div class="cart-milestones grid gap-3 w-full">
+  <p class="cart-milestones__message text-sm leading-tight flex items-center gap-3">
+    {%- if next_label != blank -%}
+      {%- if next_index >= 0 -%}
+        {%- assign next_image = all_products[tier_image_handles[next_index]].featured_image -%}
+        {%- if next_image == blank -%}{%- assign next_image = collections[tier_fallback_collections[next_index]].products.first.featured_image -%}{%- endif -%}
+        <span class="cart-milestones__next-thumb">
+          {%- if next_image -%}{{ next_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: tier_names[next_index], width: 48, height: 48 }}{%- else -%}{{ gift_icon }}{%- endif -%}
+        </span>
+      {%- endif -%}
+      <span>Faltam <strong class="accent">{{ next_remaining | money }}</strong> para ganhar {{ next_label }}!</span>
+    {%- else -%}
+      <span>Parabéns! Você ganhou frete grátis e a {{ tier_names | last }} de brinde.</span>
+    {%- endif -%}
+  </p>
+
+  <div class="cart-milestones__track" style="--progress: {{ progress }}%;">
+    {%- if shipping_cents > 0 -%}
+      {%- assign pos = step | round: 1 -%}
+      <div class="cart-milestones__marker{% if shipping_total >= shipping_cents %} is-reached{% endif %}" style="--pos: {{ pos }}%;">
+        <span class="cart-milestones__thumb" title="Frete grátis">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 4h14v12H1zM15 8h4l4 4v4h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        </span>
+        <span class="cart-milestones__label">Frete</span>
+      </div>
+    {%- endif -%}
+
+    {%- for min in tier_mins -%}
+      {%- liquid
+        assign i = forloop.index0
+        assign min_cents = min | plus: 0
+        assign marker_number = i | plus: 1
+        if shipping_cents > 0
+          assign marker_number = marker_number | plus: 1
+        endif
+        assign pos = marker_number | times: step | round: 1
+        assign tier_image = all_products[tier_image_handles[i]].featured_image
+        if tier_image == blank
+          assign tier_image = collections[tier_fallback_collections[i]].products.first.featured_image
+        endif
+      -%}
+      <div class="cart-milestones__marker{% if eligible_total >= min_cents %} is-reached{% endif %}" style="--pos: {{ pos }}%;">
+        <span class="cart-milestones__thumb" title="{{ tier_names[i] }} - compras a partir de {{ min_cents | money_without_trailing_zeros }}">
+          {%- if tier_image -%}{{ tier_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: tier_names[i], width: 40, height: 40 }}{%- else -%}{{ gift_icon }}{%- endif -%}
+        </span>
+        <span class="cart-milestones__label">{{ min_cents | money_without_trailing_zeros }}</span>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<style>
+  .cart-milestones { padding-bottom: 1.75rem; }
+  .cart-milestones__next-thumb { flex: none; width: 3rem; height: 3rem; border-radius: 0.5rem; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: rgb(var(--color-border-light)); }
+  .cart-milestones__next-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .cart-milestones__track { position: relative; height: 6px; margin: 1.25rem 1.5rem 0 0; border-radius: 999px; background: rgb(var(--color-border-light)); }
+  .cart-milestones__track::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: var(--progress); border-radius: inherit; background: var(--brown, rgb(var(--color-foreground))); transition: width .4s ease; }
+  .cart-milestones__marker { position: absolute; top: 50%; left: var(--pos); transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; }
+  .cart-milestones__thumb { width: 2.5rem; height: 2.5rem; border-radius: 999px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: rgb(var(--color-background)); border: 2px solid rgb(var(--color-border)); color: rgb(var(--color-foreground)); filter: grayscale(1); opacity: .7; transition: all .3s ease; }
+  .cart-milestones__thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .cart-milestones__marker.is-reached .cart-milestones__thumb { border-color: var(--brown, rgb(var(--color-foreground))); filter: none; opacity: 1; }
+  .cart-milestones__label { position: absolute; top: calc(100% + 2px); font-size: 0.6875rem; line-height: 1; white-space: nowrap; opacity: .75; }
+</style>

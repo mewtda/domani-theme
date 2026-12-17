@@ -1,5 +1,6 @@
 {%- if request.page_type != 'cart' and settings.cart_type == 'drawer' -%}
   <script src="{{ 'cart.js' | asset_url }}" defer></script>
+  <script src="{{ 'cart-gift.js' | asset_url }}" defer></script>
   {%- if linklists.gift-wrapping.links != blank and linklists.gift-wrapping.links.first.type == 'product_link' -%}
     <script src="{{ 'gift-wrapping.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
@@ -101,10 +102,10 @@
                     assign show_free_shipping_bar = true
                   endif
                   
-                  if show_free_shipping_bar
-                    render 'free-shipping-bar', minimum_amount: minimum_amount
-                  endif
                 endif
+
+                # Barra de marcos: frete grátis + brindes (substitui a free-shipping-bar)
+                render 'cart-gift-milestones', minimum_amount: minimum_amount
               -%}
 
               {%- liquid
@@ -234,6 +235,7 @@
                             {%- if item.line_level_discount_allocations != blank -%}
                               <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t | escape }}">
                                 {%- for discount_allocation in item.line_level_discount_allocations -%}
+                                  {%- if discount_allocation.amount == 0 -%}{%- continue -%}{%- endif -%}
                                   <li class="discounts__discount text-xs flex flex-wrap items-center gap-1">
                                     <span class="badge badge--highlight flex items-center gap-1d5 font-medium leading-none rounded-full">{{ discount_allocation.discount_application.title }}</span>
                                     <span class="badge badge--onsale flex items-center gap-1d5 font-medium leading-none rounded-full">-{{ discount_allocation.amount | money }}</span>
@@ -447,6 +449,8 @@
                   -%}
                 </ul>
               </cart-items>
+
+              {%- render 'cart-gift-tiers', section_id: section.id -%}
 
               {%- render 'gift-wrapping',
                 section_id: section.id,

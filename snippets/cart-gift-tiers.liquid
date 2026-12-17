@@ -1,0 +1,119 @@
+{%- comment -%}
+  Brindes por faixa de valor no carrinho.
+
+  Funciona junto com 3 descontos automáticos "Compre X, ganhe Y" no admin
+  (Descontos > "Brinde: ..."). Eles deixam o brinde grátis e não se combinam
+  entre si, então o cliente leva só um brinde: o da maior faixa atingida.
+  Este snippet mostra o seletor de cor do brinde e o JS (assets/cart-gift.js)
+  coloca/troca/remove o item no carrinho.
+
+  Para mudar valores ou produtos, altere aqui E no desconto correspondente.
+
+  Accepts:
+  - section_id: {String} ID da seção
+
+  Usage:
+  {% render 'cart-gift-tiers', section_id: section.id %}
+{%- endcomment -%}
+
+{%- liquid
+  # Faixas em ordem crescente. min = valor mínimo em centavos.
+  assign tier_names = 'Xuxinha|Piranha Grande|Garrafa Térmica' | split: '|'
+  assign tier_mins = '80000|150000|300000' | split: '|'
+  assign tier_handles_1 = 'xuxinha-de-cabelo-brownie,xuxinha-de-cabelo-platinum,xuxinha-de-cabelo-rib-preto,xuxinha-de-cabelo-rib-off-white'
+  assign tier_handles_2 = 'piranha-de-cabelo-grande-brownie,piranha-de-cabelo-grande-merlot,piranha-de-cabelo-grande-nude,piranha-de-cabelo-grande-off-white,piranha-de-cabelo-grande-platinum,piranha-de-cabelo-grande-verde-militar'
+  assign tier_handles_3 = 'garrafa-termica-all-day-off-white,garrafa-termica-all-day-preto'
+
+  # Total das compras, sem contar o próprio brinde.
+  assign eligible_total = 0
+  assign gift_lines = ''
+  for item in cart.items
+    if item.properties['Brinde'] != blank
+      assign gift_line = item.key | append: '|' | append: item.variant_id | append: '|' | append: item.quantity
+      assign gift_lines = gift_lines | append: gift_line | append: ';'
+    else
+      assign eligible_total = eligible_total | plus: item.original_line_price
+    endif
+  endfor
+
+  assign active_index = -1
+  for min in tier_mins
+    assign min_cents = min | plus: 0
+    if eligible_total >= min_cents
+      assign active_index = forloop.index0
+    endif
+  endfor
+
+  assign allowed_ids = ''
+  if active_index >= 0
+    assign active_name = tier_names[active_index]
+    case active_index
+      when 0
+        assign active_handles = tier_handles_1 | split: ','
+      when 1
+        assign active_handles = tier_handles_2 | split: ','
+      when 2
+        assign active_handles = tier_handles_3 | split: ','
+    endcase
+  endif
+-%}
+
+{%- if cart.item_count > 0 -%}
+  <cart-gift-tiers
+    class="cart-gift-tiers block"
+    data-section-id="{{ section_id }}"
+    data-gift-lines="{{ gift_lines }}"
+    {%- if active_index >= 0 %} data-tier="{{ active_name | escape }}"{% endif %}
+  >
+    {%- if active_index >= 0 -%}
+      {%- capture options -%}
+        {%- for handle in active_handles -%}
+          {%- assign gift_product = all_products[handle] -%}
+          {%- if gift_product != blank and gift_product.available -%}
+            {%- assign gift_variant = gift_product.selected_or_first_available_variant -%}
+            {%- assign allowed_ids = allowed_ids | append: gift_variant.id | append: ',' -%}
+            {%- assign gift_color = gift_product.title | split: ' - ' | last -%}
+            {%- assign is_selected = false -%}
+            {%- assign selected_needle = '|' | append: gift_variant.id | append: '|' -%}
+            {%- if gift_lines contains selected_needle -%}{%- assign is_selected = true -%}{%- endif -%}
+            <button
+              type="button"
+              class="cart-gift-tiers__option{% if is_selected %} is-selected{% endif %}"
+              data-variant-id="{{ gift_variant.id }}"
+              aria-pressed="{{ is_selected }}"
+            >
+              {%- if gift_product.featured_image -%}
+                {{- gift_product.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: gift_color, width: 40, height: 40 -}}
+              {%- endif -%}
+              <span>{{ gift_color }}</span>
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+
+      {%- if allowed_ids != blank -%}
+        <div class="cart-gift-tiers__box grid gap-3">
+          <p class="text-sm md:text-base leading-tight font-medium">
+            Você ganhou {{ active_name }} de brinde! Escolha a cor:
+          </p>
+          <div class="cart-gift-tiers__options flex flex-wrap gap-2">{{ options }}</div>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    <div class="cart-gift-tiers__allowed" data-allowed-ids="{{ allowed_ids }}" hidden></div>
+  </cart-gift-tiers>
+
+  <style>
+    .cart-gift-tiers__box { padding: 1rem; border: 1px solid rgb(var(--color-border)); border-radius: 0.5rem; }
+    .cart-gift-tiers__option {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.375rem 0.75rem; font-size: 0.8125rem; line-height: 1.2;
+      border: 1px solid rgb(var(--color-border)); border-radius: 999px;
+      background: rgb(var(--color-background)); color: rgb(var(--color-foreground)); cursor: pointer;
+    }
+    .cart-gift-tiers__option img { width: 1.75rem; height: 1.75rem; object-fit: cover; border-radius: 999px; }
+    .cart-gift-tiers__option.is-selected { border-color: rgb(var(--color-foreground)); box-shadow: inset 0 0 0 1px rgb(var(--color-foreground)); }
+    .cart-gift-tiers__option[disabled] { opacity: 0.5; cursor: wait; }
+  </style>
+{%- endif -%}
