@@ -2938,7 +2938,6 @@ summary {
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
   scrollbar-width: none
 }
 
@@ -7316,6 +7315,23 @@ details.active .drawer__promotions .mega-menu__item,
   max-width: calc((100% - var(--header-nav-gap) * (var(--promo-columns) - 1)) / var(--promo-columns));
 }
 
+/* More than 7 promotions: show 7 per view and scroll sideways */
+.mega-menu__list--scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  padding-bottom: 0.5rem;
+}
+
+.mega-menu__item:nth-child(n+9) {
+  transition-delay: 1.1s
+}
+
+.mega-menu__item:nth-child(n+9) .media-card__text {
+  transition-delay: 1.25s
+}
+
 .media-card {
   background-color: rgb(var(--color-placeholder));
   border-radius: var(--card-radius);
@@ -10806,8 +10822,7 @@ html.touch .logo-list--right .logo-bar.animate {
   .slider--tablet {
     overflow-y: hidden;
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
+      overscroll-behavior-x: contain;
     scroll-behavior: smooth;
     padding-inline: var(--page-padding);
     margin-inline: calc(var(--page-padding) * -1);
@@ -10832,8 +10847,7 @@ html.touch .logo-list--right .logo-bar.animate {
   .slider--desktop {
     overflow-y: hidden;
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
+      overscroll-behavior-x: contain;
     scroll-behavior: smooth;
     padding-inline: var(--page-padding);
     margin-inline: calc(var(--page-padding) * -1);
