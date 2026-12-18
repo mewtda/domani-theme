@@ -4232,6 +4232,10 @@ input[type=checkbox].switch:is(:disabled, .disabled):not(:checked):after {
   opacity: 1;
 }
 
+.color-swatch--unavailable:before {
+  background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgb(var(--color-red-200)) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+
 .color-swatch .tooltip {
   --tw-translate-x: -50%;
   --tw-scale-x: .75;

@@ -94,11 +94,24 @@
 					</div>
 					<ul class="swatches swatches--{{ settings.rounded_swatch }}{% if block.settings.color_swatch_type == 'variant' %} swatches--variant{% endif %} flex items-start flex-wrap gap-4">
 						{%- for value in option.values -%}
+							{%- liquid
+								# Cor: riscada só quando nenhuma variante (tamanho) dessa cor está disponível
+								assign value_available = value.available
+								if is_color
+									assign value_available = false
+									for variant in product.variants
+										if variant.options[option_index_0] == value and variant.available
+											assign value_available = true
+											break
+										endif
+									endfor
+								endif
+							-%}
 							<li>
 								<div class="block">
 									<input
 										type="radio"
-										class="sr-only{% unless value.available %} disabled{% endunless %}"
+										class="sr-only{% unless value_available %} disabled{% endunless %}"
 										id="{{ section_id }}-{{ product_id }}-{{ option.name | handle }}-{{ forloop.index0 }}"
 										name="{{ option.name }}"
 										value="{{ value | escape }}"

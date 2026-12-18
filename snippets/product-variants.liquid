@@ -98,7 +98,7 @@
             <a href="{{ product_variation.url }}" class="block" is="magnet-link">
               <input
                 type="radio"
-                class="sr-only"
+                class="sr-only{% unless product_variation.available %} disabled{% endunless %}"
                 id="{{ section_id }}-{{ block.settings.option_name | handle }}-{{ forloop.index0 }}"
                 {% if selected %}checked{% endif %}
                 tabindex="-1"

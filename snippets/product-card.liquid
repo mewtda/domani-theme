@@ -344,6 +344,14 @@
                         assign color_url = variant.url
                       endif
 
+                      assign color_available = false
+                      for color_variant in product.variants
+                        if color_variant.options[option_index] == value and color_variant.available
+                          assign color_available = true
+                          break
+                        endif
+                      endfor
+
                       assign swatch = blank
                       if value.swatch != blank
                         assign swatch = value.swatch
@@ -355,7 +363,7 @@
                     -%}
                     {%- if color_count <= max_color_count -%}
                       <li>
-                        {%- render 'swatch', href: color_url, title: color_title, value: value, file_extension: swatch_file_extension, swatch: swatch -%}
+                        {%- render 'swatch', href: color_url, title: color_title, value: value, file_extension: swatch_file_extension, swatch: swatch, available: color_available -%}
                       </li>
                     {%- endif -%}
                   {%- endunless -%}
