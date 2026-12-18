@@ -128,6 +128,10 @@
                   {%- for item in cart.items -%}
                     {%- liquid
                       assign is_gift_wrap_item = false
+                      assign is_tier_gift = false
+                      if item.properties['Brinde'] != blank
+                        assign is_tier_gift = true
+                      endif
   
                       if gift_wrap_id != nil and item.id == gift_wrap_id
                         assign is_gift_wrap_item = true
@@ -305,7 +309,10 @@
                         {%- endif -%}
                         <div class="horizontal-product__quantity shrink-0 text-sm sm:block">
                           <div class="grid gap-3">
-                            {%- unless is_gift_wrap_item -%}
+                            {%- if is_tier_gift -%}
+                              <span class="cart-gift-qty text-xs font-medium">1 un. · Brinde</span>
+                              <input type="hidden" name="updates[]" value="{{ item.quantity }}">
+                            {%- elsif is_gift_wrap_item == false -%}
                               <div class="cart-quantity__info flex items-center gap-3">
                                 {%- if has_qty_rules or has_vol_pricing -%}
                                   <button type="button" class="hotspot hidden md:flex items-center justify-end relative cursor-pointer">
@@ -378,7 +385,7 @@
                                     step="{{ item.variant.quantity_rule.increment }}"
                                     value="{{ item.quantity }}"
                                   />
-                                  <div class="quantity__buttons absolute right-0 hidden lg:flex flex-col items-center justify-center h-full">
+                                  <div class="quantity__buttons quantity__buttons--mobile absolute right-0 flex flex-col items-center justify-center h-full">
                                     <button type="button" name="plus" class="quantity__button flex justify-center w-full items-end" aria-label="{{ 'products.quantity.increase' | t: product: item.product.title | escape }}">
                                       {%- render 'icon', icon: 'increase', size: 'sm', class: 'stroke-1' -%}
                                     </button>
@@ -421,12 +428,12 @@
                                   </button>
                                 </div>
                               </div>
-                            {%- endunless -%}
+                            {%- endif -%}
                             <div class="text-xs text-right relative">
                               <div id="Loader-{{ section.id }}-{{ item.key }}" class="loader absolute right-0" hidden>
                                 {%- render 'icon', icon: 'rotator', size: 'xs', class: 'animate-rotator' -%}
                               </div>
-                              <a class="link" href="{{ item.url_to_remove }}"{% unless is_gift_wrap_item %} is="cart-remove-button"{% else %} is="remove-gift-wrap"{% endunless %} data-index="{{ item.key }}" data-no-instant>{{ 'cart.general.remove' | t }}</a>
+                              {%- unless is_tier_gift -%}<a class="link" href="{{ item.url_to_remove }}"{% unless is_gift_wrap_item %} is="cart-remove-button"{% else %} is="remove-gift-wrap"{% endunless %} data-index="{{ item.key }}" data-no-instant>{{ 'cart.general.remove' | t }}</a>{%- endunless -%}
                             </div>
                           </div>
                         </div>
@@ -537,7 +544,7 @@
                         </div>
                         <div class="modal__content flex flex-col overflow-hidden">
                           <form class="modal__scrollable grid gap-4" action="{{ routes.cart_url }}" method="POST" novalidate is="shipping-calculator">
-                            <country-province class="grid gap-4"{% if shop.customer_accounts_enabled and customer %} data-country="{{ customer.default_address.country }}"{% if customer.default_address.province != '' %} data-province="{{ customer.default_address.province }}"{% endif %}{% endif %}>
+                            <country-province class="grid gap-4"{% if shop.customer_accounts_enabled and customer and customer.default_address.country != blank %} data-country="{{ customer.default_address.country }}"{% if customer.default_address.province != '' %} data-province="{{ customer.default_address.province }}"{% endif %}{% else %} data-country="Brazil"{% endif %}>
                               <div class="field">
                                 <select
                                   name="address[country]"
@@ -629,7 +636,7 @@
                 {%- if section.settings.show_checkout_button or section.settings.show_view_cart_button -%}
                   <form action="{{ routes.cart_url }}" method="POST" novalidate class="drawer__footer-buttons grid grid-cols-12 gap-4">
                     {%- if section.settings.show_checkout_button -%}
-                      <button class="button button--primary icon-with-text{% if section.settings.show_view_cart_button %} col-span-6 md:col-span-7{% else %} col-span-full{% endif %}" type="submit" name="checkout" is="hover-button">
+                      <button class="button button--primary icon-with-text cart-drawer__checkout{% if section.settings.show_view_cart_button %} col-span-6 md:col-span-7{% else %} col-span-full{% endif %}" type="submit" name="checkout" is="hover-button">
                         <span class="btn-fill" data-fill></span>
                         <span class="btn-text">
                           {%- liquid

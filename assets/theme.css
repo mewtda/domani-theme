@@ -13713,3 +13713,68 @@ video-media:not([playing]) .deferred-poster .play-button .icon:last-child:not(:o
 .buy-buttons .button {
   max-width: 100%;
 }
+
+/* Carrinho: botões +/- visíveis no mobile (lado a lado: - [qtd] +) */
+@media screen and (max-width: 1023px) {
+  .cart-quantity:has(.quantity__buttons--mobile) {
+    width: calc(var(--sp-10) * 3);
+  }
+
+  .cart-quantity .quantity__buttons--mobile {
+    inset: 0;
+    width: 100%;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .cart-quantity .quantity__buttons--mobile .quantity__button {
+    pointer-events: auto;
+    align-items: center;
+    width: var(--sp-10);
+    height: 100%;
+    padding: 0;
+  }
+
+  .cart-quantity .quantity__buttons--mobile .quantity__button .icon {
+    display: none;
+  }
+
+  .cart-quantity .quantity__buttons--mobile .quantity__button::before {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .cart-quantity .quantity__buttons--mobile .quantity__button[name=plus]::before {
+    content: "+";
+  }
+
+  .cart-quantity .quantity__buttons--mobile .quantity__button[name=minus]::before {
+    content: "\2212";
+  }
+
+  .cart-quantity .quantity__buttons--mobile .quantity__button[disabled] {
+    opacity: .35;
+  }
+
+  .cart-quantity:has(.quantity__buttons--mobile) .quantity__input {
+    padding-inline: var(--sp-10);
+  }
+}
+
+/* Carrinho lateral: botão Finalizar compra grande, maiúsculo e em negrito */
+.cart-drawer__checkout.button {
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  min-height: calc(var(--sp-14) + var(--sp-1));
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* Teaser "10% de desconto" (app Shopify Forms) não cobre o carrinho lateral */
+body:has(cart-drawer[open]) shopify-forms-embed {
+  display: none !important;
+}

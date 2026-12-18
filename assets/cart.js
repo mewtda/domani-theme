@@ -239,7 +239,10 @@ class CartItems extends HTMLElement {
     const index = target.getAttribute('data-index');
     let message = '';
 
-    if (inputValue < parseInt(target.getAttribute('data-min'))) {
+    if (inputValue === 0) {
+      // Zerar a quantidade = remover o item; não valida mínimo/múltiplo.
+    }
+    else if (inputValue < parseInt(target.getAttribute('data-min'))) {
       message = theme.quickOrderListStrings.minError.replace('[min]', target.getAttribute('data-min'));
     }
     else if (inputValue > parseInt(target.max)) {
@@ -321,7 +324,7 @@ class CountryProvince extends HTMLElement {
     this.countryElement.addEventListener('change', this.handleCountryChange.bind(this));
 
     if (this.getAttribute('country') !== '') {
-      this.countryElement.selectedIndex = Math.max(0, Array.from(this.countryElement.options).findIndex((option) => option.textContent === this.getAttribute('data-country')));
+      this.countryElement.selectedIndex = Math.max(0, Array.from(this.countryElement.options).findIndex((option) => option.textContent === this.getAttribute('data-country') || option.value === this.getAttribute('data-country')));
       this.countryElement.dispatchEvent(new Event('change'));
     }
     else {

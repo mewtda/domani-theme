@@ -47,6 +47,13 @@
     seconds: `{{ 'general.date.seconds' | t }}`,
   };
 
+  theme.quickOrderListStrings = {
+    minError: {{ 'sections.quick_order_list.min_error' | t: min: '[min]' | json }},
+    maxError: {{ 'sections.quick_order_list.max_error' | t: max: '[max]' | json }},
+    stepError: {{ 'sections.quick_order_list.step_error' | t: step: '[step]' | json }},
+    each: {{ 'sections.quick_order_list.each' | t: money: '[money]' | json }}
+  };
+
   theme.strings = {
     recentlyViewedEmpty: {{ 'general.cart.recently_viewed.empty' | t | json }},
     close: {{ 'general.accessibility.close' | t | json }},

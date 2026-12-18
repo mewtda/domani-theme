@@ -63,7 +63,7 @@
       <main-cart id="MainCart-{{ section.id }}" class="cart__content flex flex-col lg:flex-row">
         <div class="grow flex flex-col gap-8 md:gap-12">
           <form class="cart__form" action="{{ routes.cart_url }}" method="POST" id="cart">
-            <cart-items class="cart__items block">
+            <cart-items class="cart__items block" data-section-id="{{ section.id }}">
               <table role="table" class="no-headings w-full">
                 <caption class="sr-only">{{ 'cart.general.title' | t }}</caption>
                 <thead>
@@ -83,6 +83,10 @@
                   {%- for item in cart.items -%}
                     {%- liquid
                       assign is_gift_wrap_item = false
+                      assign is_tier_gift = false
+                      if item.properties['Brinde'] != blank
+                        assign is_tier_gift = true
+                      endif
 
                       if gift_wrap_id != nil and item.id == gift_wrap_id
                         assign is_gift_wrap_item = true
@@ -94,7 +98,7 @@
                     -%}
 
                     {%- capture cart_item -%}
-                      <tr class="cart-item" id="CartItem-{{ item.index | plus: 1 }}">
+                      <tr class="cart-item" id="CartItem-{{ item.key }}">
                         <td>
                           <div class="flex items-center gap-4d5 md:gap-10">
                             {%- if item.image -%}
@@ -212,26 +216,30 @@
 
                         <td class="cart-item__quantity text-sm text-right md:text-left">
                           <div class="grid md:flex items-center justify-end md:justify-start gap-3 md:gap-4">
-                            {%- unless is_gift_wrap_item -%}
-                              <cart-quantity class="cart-quantity flex items-center relative">
-                                <label class="sr-only" for="Quantity-{{ section.id }}-{{ item.index | plus: 1 }}">
+                            {%- if is_tier_gift -%}
+                              <span class="cart-gift-qty text-xs font-medium">1 un. · Brinde</span>
+                              <input type="hidden" name="updates[]" value="{{ item.quantity }}">
+                            {%- elsif is_gift_wrap_item == false -%}
+                              <quantity-input class="cart-quantity flex items-center relative">
+                                <label class="sr-only" for="Quantity-{{ section.id }}-{{ item.key }}">
                                   {{- 'products.quantity.label' | t -}}
                                 </label>
                                 <input class="quantity__input input text-center w-full h-full"
-                                  type="text"
+                                  type="number"
                                   name="updates[]"
                                   value="{{ item.quantity }}"
                                   min="0"
+                                  data-min="{{ item.variant.quantity_rule.min }}"
+                                  step="{{ item.variant.quantity_rule.increment }}"
                                   {% if item_max_quantity %}max="{{ item_max_quantity }}"{% endif %}
                                   aria-label="{{ 'products.quantity.input_label' | t: product: item.product.title | escape }}"
-                                  id="Quantity-{{ section.id }}-{{ item.index | plus: 1 }}"
-                                  data-index="{{ item.index | plus: 1 }}"
+                                  id="Quantity-{{ section.id }}-{{ item.key }}"
+                                  data-index="{{ item.key }}"
                                   size="2"
                                   inputmode="numeric"
                                   autocomplete="off"
-                                  is="quantity-input"
                                 />
-                                <div class="quantity__buttons absolute right-0 hidden lg:flex flex-col items-center justify-center h-full">
+                                <div class="quantity__buttons quantity__buttons--mobile absolute right-0 flex flex-col items-center justify-center h-full">
                                   <button type="button" name="plus" class="quantity__button flex justify-center w-full items-end cursor-pointer" aria-label="{{ 'products.quantity.increase' | t: product: item.product.title | escape }}">
                                     {%- render 'icon', icon: 'increase', size: 'sm', class: 'stroke-1' -%}
                                   </button>
@@ -239,10 +247,10 @@
                                     {%- render 'icon', icon: 'decrease', size: 'sm', class: 'stroke-1' -%}
                                   </button>
                                 </div>
-                              </cart-quantity>
+                              </quantity-input>
                             {%- else -%}
                               <div class="cart-quantity flex items-center relative">
-                                <label class="sr-only" for="Quantity-{{ section.id }}-{{ item.index | plus: 1 }}">
+                                <label class="sr-only" for="Quantity-{{ section.id }}-{{ item.key }}">
                                   {{- 'products.quantity.label' | t -}}
                                 </label>
                                 <input class="quantity__input input text-center w-full h-full"
@@ -252,8 +260,8 @@
                                   min="0"
                                   {% if item_max_quantity %}max="{{ item_max_quantity }}"{% endif %}
                                   aria-label="{{ 'products.quantity.input_label' | t: product: item.product.title | escape }}"
-                                  id="Quantity-{{ section.id }}-{{ item.index | plus: 1 }}"
-                                  data-index="{{ item.index | plus: 1 }}"
+                                  id="Quantity-{{ section.id }}-{{ item.key }}"
+                                  data-index="{{ item.key }}"
                                   disabled
                                 />
                                 <div class="quantity__buttons absolute right-0 hidden lg:flex flex-col items-center justify-center h-full sr-only">
@@ -265,12 +273,12 @@
                                   </button>
                                 </div>
                               </div>
-                            {%- endunless -%}
+                            {%- endif -%}
                             <div class="text-xs relative">
-                              <div id="Loader-{{ section.id }}-{{ item.index | plus: 1 }}" class="loader absolute right-0 md:left-0" hidden>
+                              <div id="Loader-{{ section.id }}-{{ item.key }}" class="loader absolute right-0 md:left-0" hidden>
                                 {%- render 'icon', icon: 'rotator', size: 'xs', class: 'animate-rotator' -%}
                               </div>
-                              <a class="link" href="{{ item.url_to_remove }}"{% unless is_gift_wrap_item %} is="cart-remove-button"{% else %} is="remove-gift-wrap"{% endunless %} data-index="{{ item.index | plus: 1 }}" data-no-instant>{{ 'cart.general.remove' | t }}</a>
+                              {%- unless is_tier_gift -%}<a class="link" href="{{ item.url_to_remove }}"{% unless is_gift_wrap_item %} is="cart-remove-button"{% else %} is="remove-gift-wrap"{% endunless %} data-index="{{ item.key }}" data-no-instant>{{ 'cart.general.remove' | t }}</a>{%- endunless -%}
                             </div>
                           </div>
                         </td>
@@ -334,7 +342,7 @@
                 </summary>
                 <form class="details__content grid gap-4 md:gap-6" action="{{ routes.cart_url }}" method="POST" novalidate is="shipping-calculator">
                   <div class="grid xl:flex gap-4">
-                    <country-province class="grid xl:flex gap-4"{% if shop.customer_accounts_enabled and customer %} data-country="{{ customer.default_address.country }}"{% if customer.default_address.province != '' %} data-province="{{ customer.default_address.province }}"{% endif %}{% endif %}>
+                    <country-province class="grid xl:flex gap-4"{% if shop.customer_accounts_enabled and customer and customer.default_address.country != blank %} data-country="{{ customer.default_address.country }}"{% if customer.default_address.province != '' %} data-province="{{ customer.default_address.province }}"{% endif %}{% else %} data-country="Brazil"{% endif %}>
                       <div class="field">
                         <select
                           name="address[country]"
