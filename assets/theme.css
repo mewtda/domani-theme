@@ -7313,15 +7313,19 @@ details.active .drawer__promotions .mega-menu__item,
   transition-delay: 1.15s
 }
 
-/* More than 5 promotions: show 5 on one row and a "see more" button below */
+/* More than 5 promotions: show 5 and a "see more" button after the last one, on the same row */
+.mega-menu__list--many {
+  flex-wrap: nowrap;
+}
+
 .mega-menu__list--many .mega-menu__item {
-  flex: 0 0 calc((100% - var(--header-nav-gap) * (var(--promo-columns) - 1)) / var(--promo-columns));
-  max-width: calc((100% - var(--header-nav-gap) * (var(--promo-columns) - 1)) / var(--promo-columns));
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
 }
 
 .mega-menu__list--many .mega-menu__item--more {
-  flex: 0 0 100%;
-  max-width: 100%;
+  flex: 0 0 auto;
 }
 
 .media-card {

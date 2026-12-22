@@ -19,7 +19,7 @@
 -%}
 
 <div class="mega-menu__container">
-  <ul class="mega-menu__list page-width{% if full_width %} page-width--full{% endif %}{% if show_more %} mega-menu__list--many{% endif %} flex flex-wrap w-full h-full overflow-hidden" role="list" tabindex="-1"{% if show_more %} style="--promo-columns: {{ promo_limit }};"{% endif %}>
+  <ul class="mega-menu__list page-width{% if full_width %} page-width--full{% endif %}{% if show_more %} mega-menu__list--many{% endif %} flex flex-wrap w-full h-full overflow-hidden" role="list" tabindex="-1">
     {%- if link.links != blank -%}
       <li class="mega-menu__item mega-menu__item--nav{% unless show_promotions %} mega-menu__item--full{% endunless %} opacity-0 w-full grid">
         <ul class="mega-menu__nav{% if link.links.size > 6 %} mega-menu__nav--more{% endif %}{% if show_promotions %} grid{% else %} flex flex-wrap{% endif %}">
@@ -125,7 +125,7 @@
         {%- endif -%}
       {%- endfor -%}
       {%- if show_more -%}
-        <li class="mega-menu__item mega-menu__item--more opacity-0 flex justify-center">
+        <li class="mega-menu__item mega-menu__item--more opacity-0 flex items-center">
           <a class="button button--secondary" href="{{ block.settings.button_link | default: routes.collections_url }}" is="hover-link">
             <span class="btn-fill" data-fill></span>
             <span class="btn-text">{{ block.settings.button_label | default: 'Ver mais' | escape }}</span>
