@@ -32,6 +32,10 @@
   endif
 
   render 'header-drawer', section: section
+
+  if collection.handle == 'all'
+    render 'menu-collections-template', section: section
+  endif
 -%}
 
 <header data-section-id="{{ section.id }}" class="header header--{{ header_layout }} mobile:header--{{ section.settings.logo_position_mobile }} page-width{% if section.settings.full_width %} page-width--full{% endif %} section--padding grid items-center z-20 relative w-full"{% if section.settings.sticky_header_type != 'none' %} is="sticky-header" data-sticky-type="{{ section.settings.sticky_header_type }}"{% else %} is="custom-header"{% endif %}>

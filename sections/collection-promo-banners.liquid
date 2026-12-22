@@ -83,6 +83,17 @@
           </li>
         {%- endfor -%}
       </ul>
+      {%- if collection.handle == 'all' and section.settings.use_menu_collections -%}
+        <script>
+          (() => {
+            const menuCollections = document.getElementById('MenuCollections');
+            const grid = document.querySelector('#shopify-section-{{ section.id }} .collection-promo-banners__grid');
+            if (menuCollections && grid && menuCollections.content.querySelector('li')) {
+              grid.replaceChildren(document.importNode(menuCollections.content, true));
+            }
+          })();
+        </script>
+      {%- endif -%}
     </div>
   </div>
 {%- endif -%}
@@ -99,6 +110,13 @@
       "label": "Mostrar apenas nas coleções (handles)",
       "info": "Separe por vírgula. Ex.: all. Deixe vazio para mostrar em todas.",
       "default": "all"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_menu_collections",
+      "label": "Em /collections/all, usar as coleções do menu",
+      "info": "Mostra todas as coleções cadastradas no mega menu \"Coleções\" do header. Os banners abaixo só aparecem se esta opção estiver desligada.",
+      "default": true
     },
     {
       "type": "range",

@@ -1,3 +1,5 @@
+{%- comment -%} /collections/all mostra só as coleções (collection-promo-banners), sem produtos {%- endcomment -%}
+{%- unless collection.handle == 'all' -%}
 <style>
   #shopify-section-{{ section.id }} {
     --section-padding-top: {{ section.settings.padding_top }}px;
@@ -228,6 +230,7 @@
   "name": {{ collection.title | json }}
 }
 </script>
+{%- endunless -%}
 
 {% schema %}
 {

@@ -1,0 +1,72 @@
+{%- comment -%}
+  Em /collections/all, disponibiliza todas as coleções cadastradas no mega menu "Coleções" (até 12)
+  para a seção "Banners de coleções" (collection-promo-banners), que não tem acesso às configurações do header.
+
+  Accepts:
+  - section: {Object} seção do header
+{%- endcomment -%}
+{%- for block in section.blocks -%}
+  {%- liquid
+    if block.type != 'mega_menu'
+      continue
+    endif
+    assign menu_handle = block.settings.menu_title | handleize
+    if menu_handle != 'colecoes'
+      continue
+    endif
+  -%}
+  <template id="MenuCollections">
+    {%- for i in (1..12) -%}
+      {%- liquid
+        assign key = 'promo_image_' | append: i
+        assign image = block.settings[key]
+        if image == blank
+          continue
+        endif
+        assign key = 'promo_heading_' | append: i
+        assign heading = block.settings[key]
+        assign key = 'promo_subtext_' | append: i
+        assign subtext = block.settings[key]
+        assign key = 'promo_overlay_content_' | append: i
+        assign overlay_content = block.settings[key]
+        assign key = 'promo_link_' | append: i
+        assign link = block.settings[key]
+        assign key = 'promo_tag_' | append: i
+        assign tag = block.settings[key]
+        assign key = 'promo_color_text_' | append: i
+        assign color_text = block.settings[key]
+        assign key = 'promo_color_overlay_' | append: i
+        assign color_overlay = block.settings[key]
+        assign key = 'promo_overlay_opacity_' | append: i
+        assign overlay_opacity = block.settings[key]
+      -%}
+      <li class="media-card media-card--{{ settings.card_style }}{% if overlay_content %} media-card--overlap{% endif %} overflow-hidden w-full">
+        <a class="media-card__link grid w-full h-full relative"{% if link != blank %} href="{{ link }}"{% else %} role="link" aria-disabled="true"{% endif %}
+          style="--color-foreground: {{ color_text.rgb }}; --color-overlay: {{ color_overlay.rgb }}; --overlay-opacity: {{ overlay_opacity | divided_by: 100.0 }};"
+        >
+          {%- if tag != blank -%}
+            <div class="badges z-2 absolute grid gap-3 pointer-events-none">
+              <span class="badge badge--onsale flex items-center gap-1d5 font-medium leading-none rounded-full">{{ tag | escape }}</span>
+            </div>
+          {%- endif -%}
+          <div class="media media--landscape relative overflow-hidden">
+            {{- image | image_url: width: image.width | image_tag: loading: 'lazy', sizes: '(min-width: 768px) 33vw, 50vw', widths: '360,540,720,900,1080,1296,1512,1728,2048', is: 'lazy-image' -}}
+          </div>
+          {%- if heading != blank or subtext != blank -%}
+            <div class="media-card__content flex justify-between items-center gap-4 w-full">
+              <div class="media-card__text shrink-1">
+                {%- if heading != blank -%}
+                  <span class="heading reversed-link text-xl-3xl tracking-tighter leading-none">{{ heading | escape }}</span>
+                {%- endif -%}
+                {%- if subtext != blank -%}
+                  <p class="leading-none text-xs">{{ subtext }}</p>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </a>
+      </li>
+    {%- endfor -%}
+  </template>
+  {%- break -%}
+{%- endfor -%}
