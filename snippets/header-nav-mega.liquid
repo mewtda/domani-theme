@@ -8,10 +8,18 @@
       assign promo_count = promo_count | plus: 1
     endif
   endfor
+
+  assign promo_limit = 12
+  assign show_more = false
+  if promo_count > 5 and link.links == blank
+    assign promo_limit = 5
+    assign show_more = true
+  endif
+  assign promo_shown = 0
 -%}
 
 <div class="mega-menu__container">
-  <ul class="mega-menu__list page-width{% if full_width %} page-width--full{% endif %}{% if promo_count > 5 and link.links == blank %} mega-menu__list--many{% if promo_count > 7 %} mega-menu__list--scroll{% endif %}{% endif %} flex flex-wrap w-full h-full overflow-hidden" role="list" tabindex="-1"{% if promo_count > 5 and link.links == blank %} style="--promo-columns: {{ promo_count | at_most: 7 }};"{% endif %}>
+  <ul class="mega-menu__list page-width{% if full_width %} page-width--full{% endif %}{% if show_more %} mega-menu__list--many{% endif %} flex flex-wrap w-full h-full overflow-hidden" role="list" tabindex="-1"{% if show_more %} style="--promo-columns: {{ promo_limit }};"{% endif %}>
     {%- if link.links != blank -%}
       <li class="mega-menu__item mega-menu__item--nav{% unless show_promotions %} mega-menu__item--full{% endunless %} opacity-0 w-full grid">
         <ul class="mega-menu__nav{% if link.links.size > 6 %} mega-menu__nav--more{% endif %}{% if show_promotions %} grid{% else %} flex flex-wrap{% endif %}">
@@ -56,8 +64,10 @@
           assign promo_image = 'promo_image_' | append: i
           assign promo_image = block.settings[promo_image]
         -%}
-        {%- if promo_image != blank -%}
+        {%- if promo_image != blank and promo_shown < promo_limit -%}
           {%- liquid
+            assign promo_shown = promo_shown | plus: 1
+
             assign promo_image_ratio = 'promo_image_ratio_' | append: i
             assign promo_image_ratio = block.settings[promo_image_ratio]
 
@@ -114,6 +124,14 @@
           </li>
         {%- endif -%}
       {%- endfor -%}
+      {%- if show_more -%}
+        <li class="mega-menu__item mega-menu__item--more opacity-0 flex justify-center">
+          <a class="button button--secondary" href="{{ block.settings.button_link | default: routes.collections_url }}" is="hover-link">
+            <span class="btn-fill" data-fill></span>
+            <span class="btn-text">{{ block.settings.button_label | default: 'Ver mais' | escape }}</span>
+          </a>
+        </li>
+      {%- endif -%}
     {%- endif -%}
   </ul>
 </div>

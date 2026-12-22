@@ -7313,27 +7313,15 @@ details.active .drawer__promotions .mega-menu__item,
   transition-delay: 1.15s
 }
 
-/* More than 5 promotions: keep them all on a single row */
+/* More than 5 promotions: show 5 on one row and a "see more" button below */
 .mega-menu__list--many .mega-menu__item {
   flex: 0 0 calc((100% - var(--header-nav-gap) * (var(--promo-columns) - 1)) / var(--promo-columns));
   max-width: calc((100% - var(--header-nav-gap) * (var(--promo-columns) - 1)) / var(--promo-columns));
 }
 
-/* More than 7 promotions: show 7 per view and scroll sideways */
-.mega-menu__list--scroll {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: thin;
-  padding-bottom: 0.5rem;
-}
-
-.mega-menu__item:nth-child(n+9) {
-  transition-delay: 1.1s
-}
-
-.mega-menu__item:nth-child(n+9) .media-card__text {
-  transition-delay: 1.25s
+.mega-menu__list--many .mega-menu__item--more {
+  flex: 0 0 100%;
+  max-width: 100%;
 }
 
 .media-card {
