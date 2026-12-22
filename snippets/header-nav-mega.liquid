@@ -126,7 +126,7 @@
       {%- endfor -%}
       {%- if show_more -%}
         <li class="mega-menu__item mega-menu__item--more opacity-0 flex items-center">
-          <a class="button button--secondary" href="{{ block.settings.button_link | default: routes.collections_url }}" is="hover-link">
+          <a class="button button--sm" href="{{ block.settings.button_link | default: routes.collections_url }}" is="hover-link">
             <span class="btn-fill" data-fill></span>
             <span class="btn-text">{{ block.settings.button_label | default: 'Ver mais' | escape }}</span>
           </a>
